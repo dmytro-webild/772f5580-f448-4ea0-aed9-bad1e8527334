@@ -7,18 +7,22 @@ export default function Layout() {
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-particles="logistics" data-button="default" data-card="filled" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarHudBar
-          brand="GIN Groupe Interload"
+          brand="GIN · Interload & Nejtrans"
           navItems={[
             {
-              name: "Freight Solutions",
+              name: "Services",
               href: "#services"
             },
             {
-              name: "Logistics Advantage",
+              name: "3D Vessel",
+              href: "#showcase"
+            },
+            {
+              name: "Tangier Hubs",
               href: "#gallery"
             },
             {
-              name: "Performance",
+              name: "Group Profile",
               href: "#metrics"
             },
             {
@@ -37,85 +41,99 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" id="footer" data-section="footer">
         <FooterFieldWordmark
-          brand="GIN GROUPE INTERLOAD NEJTRANS"
+          brand="NEJTRANS"
           offices={[
-            "Paris Headquarters, France",
-            "Frankfurt Logistics Hub, Germany"
+            "15 Rue Nador, Rés. Borj Assil",
+            "90000–90070 Tangier, Morocco",
+            "Rés. Ain Zahran · TFZ Entrance",
+            "Centre de Vie du SAS EST, N° 115"
           ]}
           columns={[
             {
               title: "Services",
               links: [
                 {
-                  text: "Air Freight Solutions",
+                  text: "Road Freight & TIR",
                   href: "#services"
                 },
                 {
-                  text: "Ocean Cargo Shipping",
+                  text: "Maritime & Consignation",
                   href: "#services"
                 },
                 {
-                  text: "Road Export Logistics",
+                  text: "Air Freight",
+                  href: "#services"
+                },
+                {
+                  text: "Customs & Brokerage",
                   href: "#services"
                 }
               ]
             },
             {
-              title: "Company",
+              title: "Group",
               links: [
                 {
-                  text: "About Interload",
+                  text: "Overview",
                   href: "#hero"
                 },
                 {
-                  text: "Logistic Advantages",
+                  text: "3D Vessel Showcase",
+                  href: "#showcase"
+                },
+                {
+                  text: "Tangier Branches",
                   href: "#gallery"
                 },
                 {
-                  text: "Excellence Metrics",
-                  href: "#metrics"
+                  text: "Certifications & FAQ",
+                  href: "#faq"
                 }
               ]
             },
             {
-              title: "Support",
+              title: "Contact",
               links: [
                 {
-                  text: "Client Testimonials",
-                  href: "#testimonial"
+                  text: "+212 539 94 55 11",
+                  href: "tel:+212539945511"
                 },
                 {
-                  text: "Logistics FAQ",
-                  href: "#faq"
+                  text: "Fax +212 539 94 55 12",
+                  href: "tel:+212539945512"
                 },
                 {
-                  text: "Contact Us",
+                  text: "info@nejtrans.com",
+                  href: "mailto:info@nejtrans.com"
+                },
+                {
+                  text: "Request a Quote",
                   href: "#contact"
                 }
               ]
             },
             {
-              title: "Legal",
+              title: "Social",
               links: [
                 {
-                  text: "Privacy Policy",
-                  href: "#"
+                  text: "LinkedIn",
+                  href: "#contact"
                 },
                 {
-                  text: "Terms of Service",
-                  href: "#"
+                  text: "Facebook",
+                  href: "#contact"
                 },
                 {
-                  text: "Global Compliance",
-                  href: "#"
+                  text: "Registry Info",
+                  href: "#faq"
                 }
               ]
             }
           ]}
-          copyright="© 2026 GIN Groupe Interload Nejtrans. All rights reserved."
+          copyright="2026 Groupe Interload & Nejtrans. All rights reserved."
           backToTop="Back to top"
           imageSrc="https://img.b2bpic.net/free-photo/truck-driver-occupation_342744-284.jpg"
-          imageAlt="GIN Groupe Interload Nejtrans transport truck delivering global freight cargo"
+          imageAlt="Groupe Interload and Nejtrans transport truck serving Africa and Europe freight corridors"
           ariaLabel="Site footer"
         />
       </footer>
