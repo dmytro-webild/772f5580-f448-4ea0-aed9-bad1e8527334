@@ -9,7 +9,7 @@ import { useKitMotion } from "@/components/kit/kitMotion";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Metric = { value: number; prefix?: string; suffix?: string; label: string };
+type Metric = { value: number | string; prefix?: string; suffix?: string; label: string };
 
 type MetricsParticleFieldProps = {
   label?: string;
@@ -100,15 +100,23 @@ const MetricsParticleField = ({
                   transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 + index * 0.08 }}
                   className="flex min-w-0 flex-col gap-[0.75rem] rounded-[var(--radius-card)] bg-card p-[clamp(1rem,1.8vw,1.5rem)] text-card-foreground [container-type:inline-size] lg:flex-1 lg:justify-between"
                 >
-                  <NickhoOdometer
-                    value={item.value}
-                    prefix={item.prefix}
-                    suffix={item.suffix}
-                    play={play}
-                    duration={0.9}
-                    delay={0.5 + index * 0.12}
-                    className="whitespace-nowrap text-[length:min(var(--text-h2),18cqi)] leading-none tracking-[-0.04em] tabular-nums [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
-                  />
+                  {typeof item.value === "string" ? (
+                    <p className="inline-flex whitespace-nowrap text-[length:min(var(--text-h2),18cqi)] leading-[1.1] tracking-[-0.04em] tabular-nums [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">
+                      {item.prefix}
+                      {item.value}
+                      {item.suffix}
+                    </p>
+                  ) : (
+                    <NickhoOdometer
+                      value={item.value}
+                      prefix={item.prefix}
+                      suffix={item.suffix}
+                      play={play}
+                      duration={0.9}
+                      delay={0.5 + index * 0.12}
+                      className="whitespace-nowrap text-[length:min(var(--text-h2),18cqi)] leading-none tracking-[-0.04em] tabular-nums [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
+                    />
+                  )}
                   <p className="text-balance font-mono text-[length:var(--text-label)] uppercase leading-[1.3] text-muted-foreground [overflow-wrap:anywhere]">{item.label}</p>
                 </motion.li>
               ))}

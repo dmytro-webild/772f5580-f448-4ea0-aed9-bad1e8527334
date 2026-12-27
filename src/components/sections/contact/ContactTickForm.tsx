@@ -10,6 +10,8 @@ import { useSiteForm } from "@/components/kit/submitForm";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
+type ContactDetail = { label: string; value: string; href?: string };
+
 type ContactTickFormProps = {
   title?: string;
   labels?: { name?: string; email?: string; company?: string; message?: string };
@@ -18,6 +20,7 @@ type ContactTickFormProps = {
   sendingText?: string;
   errorText?: string;
   readout?: string;
+  details?: ContactDetail[];
   ariaLabel?: string;
   className?: string;
 };
@@ -30,6 +33,7 @@ const ContactTickForm = ({
   sendingText = "Sending...",
   errorText = "Not sent, please try again",
   readout = "45.52 N / 122.68 W",
+  details,
   ariaLabel,
   className,
 }: ContactTickFormProps) => {
@@ -114,33 +118,58 @@ const ContactTickForm = ({
             </form>
           </motion.div>
         </div>
-        <div className="relative p-[0.5rem] lg:self-center">
-          <CornerTicks show={rowIn} delay={0.1} />
-          <motion.div
-            initial={reduce ? false : { clipPath: "inset(0 0 100% 0 round var(--radius-card))" }}
-            animate={rowIn || reduce ? { clipPath: "inset(0 0 0% 0 round var(--radius-card))" } : undefined}
-            transition={{ duration: kit.slow, ease: kit.ease, delay: 0.15 }}
-            className="relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-card)] bg-[color-mix(in_oklab,var(--deep),black_60%)] text-deep-foreground"
-          >
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_55%,color-mix(in_oklab,var(--deep),var(--accent)_8%)_0%,transparent_100%)]" />
-            <ParticleBlock role="visit" turn={0.3} fill={0.9} className="absolute inset-0" />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-[clamp(1rem,2.4vw,1.75rem)]">
-              <div className="absolute left-0 top-0 size-[1rem] border-l border-t border-accent" />
-              <div className="absolute right-0 top-0 size-[1rem] border-r border-t border-accent" />
-              <div className="absolute bottom-0 left-0 size-[1rem] border-b border-l border-accent" />
-              <div className="absolute bottom-0 right-0 size-[1rem] border-b border-r border-accent" />
-            </div>
-            {readout && (
-              <motion.p
-                initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
-                animate={rowIn || reduce ? { clipPath: "inset(0 0% 0 0)" } : undefined}
-                transition={{ duration: 0.4, ease: kit.ease, delay: 0.5 }}
-                className="absolute bottom-[clamp(1.5rem,3vw,2.5rem)] left-[clamp(1.5rem,3vw,2.5rem)] z-[3] whitespace-nowrap rounded-[var(--radius)] bg-accent px-1.5 py-1 font-mono text-[length:var(--text-label)] uppercase tabular-nums leading-none text-accent-foreground"
-              >
-                {readout}
-              </motion.p>
-            )}
-          </motion.div>
+        <div className="flex flex-col gap-[clamp(1rem,2vw,1.5rem)] lg:self-center">
+          <div className="relative p-[0.5rem]">
+            <CornerTicks show={rowIn} delay={0.1} />
+            <motion.div
+              initial={reduce ? false : { clipPath: "inset(0 0 100% 0 round var(--radius-card))" }}
+              animate={rowIn || reduce ? { clipPath: "inset(0 0 0% 0 round var(--radius-card))" } : undefined}
+              transition={{ duration: kit.slow, ease: kit.ease, delay: 0.15 }}
+              className="relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-card)] bg-[color-mix(in_oklab,var(--deep),black_60%)] text-deep-foreground"
+            >
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_55%,color-mix(in_oklab,var(--deep),var(--accent)_8%)_0%,transparent_100%)]" />
+              <ParticleBlock role="visit" turn={0.3} fill={0.9} className="absolute inset-0" />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-[clamp(1rem,2.4vw,1.75rem)]">
+                <div className="absolute left-0 top-0 size-[1rem] border-l border-t border-accent" />
+                <div className="absolute right-0 top-0 size-[1rem] border-r border-t border-accent" />
+                <div className="absolute bottom-0 left-0 size-[1rem] border-b border-l border-accent" />
+                <div className="absolute bottom-0 right-0 size-[1rem] border-b border-r border-accent" />
+              </div>
+              {readout && (
+                <motion.p
+                  initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
+                  animate={rowIn || reduce ? { clipPath: "inset(0 0% 0 0)" } : undefined}
+                  transition={{ duration: 0.4, ease: kit.ease, delay: 0.5 }}
+                  className="absolute bottom-[clamp(1.5rem,3vw,2.5rem)] left-[clamp(1.5rem,3vw,2.5rem)] z-[3] whitespace-nowrap rounded-[var(--radius)] bg-accent px-1.5 py-1 font-mono text-[length:var(--text-label)] uppercase tabular-nums leading-none text-accent-foreground"
+                >
+                  {readout}
+                </motion.p>
+              )}
+            </motion.div>
+          </div>
+          {details && details.length > 0 && (
+            <motion.dl
+              initial={reduce ? false : { opacity: 0, y: 14 }}
+              animate={rowIn || reduce ? { opacity: 1, y: 0 } : undefined}
+              transition={{ duration: kit.base, ease: kit.ease, delay: 0.25 }}
+              className="flex flex-col rounded-[var(--radius-card)] bg-card px-[clamp(1.25rem,3vw,2rem)] py-[clamp(1rem,2vw,1.5rem)] text-card-foreground"
+            >
+              {details.map((item) => (
+                <div key={item.label} className="flex flex-col gap-1 border-b border-foreground/12 py-3 last:border-b-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <dt className="shrink-0 font-mono text-[length:var(--text-label)] uppercase leading-[1.2] text-muted-foreground">{item.label}</dt>
+                  <dd className="text-pretty text-[length:var(--text-small)] leading-[1.4] sm:text-right [overflow-wrap:anywhere]">
+                    {item.href ? (
+                      <a href={item.href} className="transition-opacity duration-[var(--dur-fast)] hover:opacity-70">
+                        {item.value}
+                      </a>
+                    ) : (
+                      item.value
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </motion.dl>
+          )}
         </div>
       </div>
     </section>
